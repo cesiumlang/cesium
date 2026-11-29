@@ -298,7 +298,15 @@ jobs:
           ZIG: .devkit/zig/zig
         run: |
           bash tools/fetch-skein.sh
-          bash tools/spec-examples.sh
+          bash tools/spec-examples.sh --results "$RUNNER_TEMP/spec-results.toml"
+
+      # reported, not required: coverage grows chapter by chapter; with the
+      # examples' results, so it says per rule whether cesium0 passes (#180)
+      - name: Coverage in the job summary
+        if: always() && matrix.host == 'x86_64-linux-musl'
+        run: |
+          [ -f "$RUNNER_TEMP/spec-results.toml" ] || exit 0
+          .skein-bin/bin/skein coverage --results "$RUNNER_TEMP/spec-results.toml" --markdown >> "$GITHUB_STEP_SUMMARY"
 
   # The stage 0 C dialect (cesiumlang/cesium#10) beyond what `zig cc` checks
   # in the job above: the source check, other compilers, and the sanitizers.
@@ -388,10 +396,8 @@ jobs:
 
       - name: skein check
         run: .skein-bin/bin/skein check --format github
-
-      # reported, not required: coverage grows chapter by chapter
-      - name: Coverage in the job summary
-        run: .skein-bin/bin/skein coverage --markdown >> "$GITHUB_STEP_SUMMARY"
+      # the coverage, with the examples' results, is in the summary of
+      # "Stage 0 on x86_64-linux-musl", which runs them
 
   # Signing (#123): only for a release and a run started by hand that asks
   # (signings are limited per month); each job is skipped while unconfigured,
@@ -786,14 +792,14 @@ jobs:
       # grammar and cspell-cesium record the state of Cesium at a version, so
       # they are released with it, at the head of their main: as the Cesium
       # Agent app (a workflow's own token cannot write to them)
-      - name: The app's token for grammar and cspell-cesium
+      - name: The app's token for grammar, cspell-cesium and cesiumlang.org
         id: app
         uses: actions/create-github-app-token@v3
         with:
           client-id: Iv23liXrtnf12IOEFv6c
           private-key: ${{ secrets.CESIUM_AGENT_PRIVATE_KEY }}
           owner: cesiumlang
-          repositories: grammar,cspell-cesium
+          repositories: grammar,cspell-cesium,cesiumlang.org
 
       - name: Release grammar and cspell-cesium v${{ needs.version.outputs.version }}
         env:
@@ -809,6 +815,14 @@ jobs:
             m=$(gh api "repos/$repo/milestones?state=open&per_page=100" --jq ".[] | select(.title == \"v$VERSION\") | .number")
             if [ -n "$m" ]; then gh api -X PATCH "repos/$repo/milestones/$m" -f state=closed --jq '"closed milestone " + .title'; fi
           done
+
+      # cesiumlang.org's root is the latest release and has an edition of each
+      # (cesiumlang/cesiumlang.org#43): rebuilt once the tag exists, since the
+      # rebuild site.yml starts for the push to main may run before it
+      - name: Rebuild cesiumlang.org with v${{ needs.version.outputs.version }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh workflow run deploy.yml --repo cesiumlang/cesiumlang.org --ref main
 
   # The next version is begun on dev: main keeps the version it released.
   # The version's milestone is closed, and the next version is the lowest

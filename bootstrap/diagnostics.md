@@ -50,6 +50,12 @@ A backslash in a literal is followed by a character that is not one of the escap
 
 The character begins no token of S0, such as `^`, `@`, `?` or `$`. Exclusive or is written `><`, and S0 has no `?:`; write an `if`.
 
+### E0108
+
+`a character literal holds one ASCII character; write other text as a string`
+
+A character literal between single quotes holds a character outside ASCII, such as `'é'`: its value is one byte, so only ASCII fits (`lex.lit.char.ascii`). Write the text as a string, `"é"`, whose bytes are its UTF-8.
+
 ## Syntax (E02xx)
 
 ### E0201
@@ -556,7 +562,7 @@ A function declares more than 64 parameters. Take a pointer to a struct instead.
 
 ## SIR text (E10xx)
 
-The errors of `libcsir`'s parser of core SIR text (`cesium0 --sir file.sir`; `sir_text.c`), printed as `file.sir: error[E1001]: line N: message`. SIR text is written by hand or by a compiler, so these errors come from a hand-written file or from a fault in the compiler that wrote it, not from S0 source. The text form is the one of P-0006 (`proposals/0006-semantic-ir.md`).
+The errors of `libcsir`'s parser of core SIR text (`cesium0 --sir file.sir`; `sir_text.c`), printed as `file.sir: error[E1001]: line N: message`. SIR text is written by hand or by a compiler, so these errors come from a handwritten file or from a fault in the compiler that wrote it, not from S0 source. The text form is the one of P-0006 (`proposals/0006-semantic-ir.md`).
 
 ### E1001
 

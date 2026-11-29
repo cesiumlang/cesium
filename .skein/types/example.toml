@@ -6,3 +6,12 @@ tombstone = "removed"
 [example]
 link = "shows"
 extensions = { cesium = ".csm" }
+message = "error"
+
+# the codes of the errors a rejected example must be refused with
+# (bootstrap/diagnostics.md), checked by tools/spec-examples.sh. Normative:
+# an error's code says what the rule rejects it for, so a change asks the
+# rule's citations for review (emanspeaks, 2026-11-28; #176)
+[attributes.error]
+list = true
+normative = true
