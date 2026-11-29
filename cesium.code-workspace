@@ -75,6 +75,11 @@
     "zig.zls.warnStyle": true,
     "zig.zls.enableArgumentPlaceholders": false,
 
+    // the compilers the Cesium extension's zcsls checks with, as `zig build`
+    // writes them; .envrc puts them on the PATH too, but only for a VS Code
+    // started from a direnv shell
+    "cesium.compiler.path": "zig-out/bin",
+
     // The C of bootstrap/ is compiled by `zig cc`, which is Clang, so clangd
     // is the language server for it (.clangd, bootstrap/compile_flags.txt).
     // The devkit has no clangd: the clangd extension offers to download one
