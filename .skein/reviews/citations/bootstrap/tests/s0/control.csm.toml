@@ -3,5 +3,5 @@
 "bootstrap/tests/s0/control.csm"."cite:test"."s0.func" = "e8af8173fba65e23679944016f3cdf6f"
 "bootstrap/tests/s0/control.csm"."cite:test"."s0.func.single-return" = "0492d42c3d4774581bab7aa6ed01df43"
 "bootstrap/tests/s0/control.csm"."cite:test"."s0.statement" = "0d0964526d489bd4dd1264c1fcef1d89"
-"bootstrap/tests/s0/control.csm"."cite:test"."s0.statement.braces" = "33224c232392729aa16db4648e511353"
+"bootstrap/tests/s0/control.csm"."cite:test"."s0.statement.braces" = "81285805773dd8ff4372b5c639e176be"
 "bootstrap/tests/s0/control.csm"."cite:test"."s0.statement.loops" = "333b9c521e6bc7fcc37534eb60413c43"

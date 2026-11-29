@@ -1,7 +1,7 @@
 # Review records, written by skein. Do not edit: use 'skein review'.
 "bootstrap/tests/s0/tokens.csm"."cite:test"."lex.comment.line" = "de6c1d341584ceec89f118bc107b0c9c"
 "bootstrap/tests/s0/tokens.csm"."cite:test"."lex.lit.char" = "3e4c09de6da79e5374861bf1b653c4dc"
-"bootstrap/tests/s0/tokens.csm"."cite:test"."s0.assign.pointer" = "e5b40411749cfed41eeec64eaa69df12"
+"bootstrap/tests/s0/tokens.csm"."cite:test"."s0.assign.pointer" = "ecca15dfd75c4446385b09b013374213"
 "bootstrap/tests/s0/tokens.csm"."cite:test"."s0.const" = "9b7edaac3c313c743b8c4f5385e4108b"
 "bootstrap/tests/s0/tokens.csm"."cite:test"."s0.entry" = "ca6276e56562ea2da60bd98f0973b153"
 "bootstrap/tests/s0/tokens.csm"."cite:test"."s0.expr.alloc" = "d0ca21c8d345f5c4f16656390d155300"
