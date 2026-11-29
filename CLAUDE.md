@@ -8,7 +8,7 @@ The process is Proposal 0000 (`proposals/0000-documentation-system.md`):
 
 - **The charter and the proposals decide.** A proposal is `proposals/NNNN-name.md` (the charter is `docs/charter.md`, P-0001), with the status `draft`, `proposed`, `accepted`, `rejected`, `withdrawn` or `superseded`. Anyone, agents included, may write one and set `proposed`; only emanspeaks sets `accepted`, `rejected` or `superseded`, by merging its pull request. An agent never sets `accepted`.
 - **The specification records.** Every rule in `spec/` is `draft` until an accepted proposal makes it `final`, and its text ends with its source: decided in an issue or the reference, a direction of emanspeaks with its date, by use, or provisional. What is still open is an "Open:" paragraph with its issue, never a rule.
-- **The tests cite.** A test names the rules it checks (`// spec: ID, ID`); citations are reviewed (`skein review FILE`). The specification's examples are compiled by `cesium0` (`bash tools/spec-examples.sh`).
+- **The tests cite.** A test names the rules it checks (`// spec: ID, ID`); citations are reviewed (`skein review FILE`, `skein clear ID`). Agents may review the tests' citations, an exception to the Skein section below (emanspeaks, 2026-11-29), so that CI is not red until he does; approvals stay his. The specification's examples are compiled by `cesium0` (`bash tools/spec-examples.sh`).
 - **Issues** track the work and the open questions (`design`, `audit`); never close or decide an open design question.
 
 Check with `skein check` (Skein from the VS Code extension `chasingdaylight.skein`, or `bash tools/fetch-skein.sh`); CI runs it, the examples and the coverage report.
@@ -32,7 +32,7 @@ This repository keeps its requirements, specifications and their traceability wi
 
 Item types:
 
-- `example`: Cesium code that shows a rule: accepted, or rejected; categories `accepts`, `rejects`; statuses `draft`, `final`, `deprecated`, `removed`.
+- `example`: Cesium code that shows a rule: accepted, or rejected; categories `accepts`, `rejects`; statuses `draft`, `final`, `deprecated`, `removed`; attributes `error`.
 - `proposal`: A design change, decided by emanspeaks when its pull request merges; statuses `draft`, `proposed`, `accepted`, `rejected`, `withdrawn`, `superseded`.
 - `rule`: A rule of the language; final only through an accepted proposal; categories `syntax`, `legality`, `static`, `dynamic`; statuses `draft`, `final`, `deprecated`, `removed`.
 - `term`: A term the specification defines, for its glossary; statuses `draft`, `final`, `deprecated`, `removed`.
@@ -52,5 +52,7 @@ Code and tests cite items in comments:
 - `test`: files under `bootstrap/tests/` ending in `.csm`, `// spec: ID, ID`.
 
 After editing documents, item files or `.skein/`, run `skein check` and mend what it reports. `skein trace ID` shows an item with everything above and below it, and `skein coverage` what is not yet linked or cited. `skein mcp` offers all of this as tools to agents that speak the Model Context Protocol.
+
+Approvals and reviews are people's, never an agent's: do not run `skein approve`, `skein review` or `skein clear`, and do not edit `.skein/approvals/`, `.skein/reviews/`, `.skein/signers.toml` or `.skein/baselines/`. Say which items need approving or which links reviewing, and leave it to the people who do it.
 
 <!-- skein: end -->
